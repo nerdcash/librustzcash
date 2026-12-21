@@ -10,6 +10,16 @@ and this library adheres to Rust's notion of
 ### Changed
 - MSRV is now 1.89
 
+## [0.6.0] - 2026-12-12
+
+### Added
+- `zcash_encoding::ReverseHexError`
+
+### Changed
+- MSRV is now 1.91.
+- `zcash_encoding::ReverseHex::decode` now returns
+  `Result<[u8; 32], ReverseHexError>` instead of `Option<[u8; 32]>`.
+
 ## [0.5.1] - 2026-11-12
 
 ### Added

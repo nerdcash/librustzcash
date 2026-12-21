@@ -19,7 +19,6 @@ use zcash_client_backend::{
 use zcash_primitives::block::BlockHash;
 use zcash_protocol::{
     consensus::{BlockHeight, NetworkUpgrade, Parameters as _},
-    local_consensus::LocalNetwork,
     value::Zatoshis,
 };
 
@@ -471,13 +470,9 @@ fn view_only_chain_tip_keeps_verify_lookahead() {
 #[test]
 fn spending_wallet_can_disable_anchor_retention() {
     let activation = BlockHeight::from_u32(100_000);
-    let network = LocalNetwork {
-        nu6: Some(activation),
-        nu6_1: Some(activation),
-        nu6_2: Some(activation),
-        nu6_3: Some(activation),
-        ..TestBuilder::<(), ()>::DEFAULT_NETWORK
-    };
+    let network = TestBuilder::<(), ()>::DEFAULT_NETWORK
+        .activating_through(NetworkUpgrade::Nu6_3, activation)
+        .expect("NU6.3 activates no earlier than NU5");
     let interval = AnchorRetentionInterval::custom(NonZeroU32::new(1).unwrap());
 
     let scan_one = |retain: bool| {
