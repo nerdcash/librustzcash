@@ -612,7 +612,7 @@ pub(crate) fn scan_complete<P: consensus::Parameters>(
 ) -> Result<(), SqliteClientError> {
     // A view-only scan records the range as scanned and stops. FoundNote extensions exist to
     // finish the shards that contain discovered notes so those notes can be spent, and
-    // `witness_stabilized` is spendability. Neither is meaningful without commitment trees.
+    // `witness_settled_height` is spendability. Neither is meaningful without commitment trees.
     if !extend_witness_ranges {
         let scanned = ScanRange::from_parts(range.clone(), ScanPriority::Scanned);
         replace_queue_entries::<SqliteClientError>(conn, &range, Some(scanned).into_iter(), false)?;

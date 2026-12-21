@@ -154,7 +154,7 @@ fn explicit_view_only_scan_skips_commitment_trees() {
     assert_eq!(
         count(
             conn,
-            "SELECT COUNT(*) FROM sapling_received_notes WHERE witness_stabilized != 0"
+            "SELECT COUNT(*) FROM sapling_received_notes WHERE witness_settled_height IS NOT NULL"
         ),
         0
     );

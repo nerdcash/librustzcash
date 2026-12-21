@@ -4875,7 +4875,7 @@ pub trait WalletWrite:
     /// Stores received notes, spent-note links, nullifiers for notes this wallet has decrypted,
     /// transparent outputs, and block hash, height, and time, and advances the scan queue.
     /// `commitment_tree_position` may be recorded from the compact block's tree sizes;
-    /// `witness_stabilized` stays unset. The call does not write shard, checkpoint, or cap rows
+    /// `witness_settled_height` stays unset. The call does not write shard, checkpoint, or cap rows
     /// and does not require [`WalletCommitmentTrees`] to succeed.
     ///
     /// `prior` is the block immediately before the first block of `blocks`: its height, hash, and
