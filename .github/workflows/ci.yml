@@ -219,7 +219,7 @@ jobs:
 
         include:
           - target: macOS
-            os: macOS-latest
+            os: macos-15
           - target: Windows
             os: ${{ (github.repository == 'zcash/librustzcash' && vars.WINDOWS_LARGE_RUNNER) || 'windows-latest' }}
 
@@ -364,7 +364,7 @@ jobs:
       RUSTUP_TOOLCHAIN: stable
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macOS-latest]
+        os: [ubuntu-latest, windows-latest, macos-15]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -374,7 +374,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: latest
-      # macOS-latest pre-installs a system `rustc` that is not a rustup proxy
+      # macos-15 pre-installs a system `rustc` that is not a rustup proxy
       # and does not understand `+toolchain` syntax. Ensure rustup's proxies in
       # $CARGO_HOME/bin take precedence so `rustc +stable ...` works.
       - name: Ensure rustup proxies take precedence
