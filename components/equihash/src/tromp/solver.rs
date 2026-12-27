@@ -567,11 +567,7 @@ impl Solver {
             let input = &previous[rows..rows + count * PREVIOUS];
             let (input_rows, remainder) = input.as_chunks::<PREVIOUS>();
             debug_assert!(remainder.is_empty());
-            let row_at = |index: usize| -> &[u32; PREVIOUS] {
-                input[index * PREVIOUS..(index + 1) * PREVIOUS]
-                    .try_into()
-                    .unwrap()
-            };
+            let row_at = |index: usize| -> &[u32; PREVIOUS] { &input_rows[index] };
             let mut active_count = 0;
             for (right, right_row) in input_rows.iter().enumerate() {
                 let key = row_extra_hash(right_row, layout.previous_padding, odd);
@@ -637,7 +633,7 @@ impl Solver {
             let (rows, remainder) = input.as_chunks::<FINAL_WORDS>();
             debug_assert!(remainder.is_empty());
             candidates.clear();
-            collect_final_candidates(bucket, rows, &mut groups, &mut candidates);
+            collect_final_candidates(bucket, rows.iter(), &mut groups, &mut candidates);
             for &node in &candidates {
                 self.candidate(node);
             }
