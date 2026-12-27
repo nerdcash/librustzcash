@@ -10,15 +10,6 @@ workspace.
 
 ## [Unreleased]
 
-### Fixed
-- The documentation of the following items in `zcash_primitives::transaction`,
-  and the `Display` output of `sighash::Zip244Error`, now say that they also
-  apply to v6 transactions, whose transaction IDs and signature digests are
-  specified by ZIP 229:
-  - `{TxDigests::Zip244, Zip244Digests}`
-  - `sighash::{PrecomputedSighashData::new_zip244, Zip244Error::NotZip244}`
-  - `txid::TxIdDigester`
-
 ## [0.32.1] - 2026-12-16
 
 ### Changed
@@ -295,6 +286,13 @@ workspace.
   legacy input bytes per action at a target height.
 
 ### Fixed
+- The documentation of the following items in `zcash_primitives::transaction`,
+  and the `Display` output of `sighash::Zip244Error`, now say that they also
+  apply to v6 transactions, whose transaction IDs and signature digests are
+  specified by ZIP 229:
+  - `{TxDigests::Zip244, Zip244Digests}`
+  - `sighash::{PrecomputedSighashData::new_zip244, Zip244Error::NotZip244}`
+  - `txid::TxIdDigester`
 - `zcash_primitives::transaction::Transaction::read` rejects nonzero Sapling
   balances in V4 transactions with no Sapling spends or outputs.
 - `zcash_primitives::transaction::sighash::PrecomputedSighashData::signature_hash`

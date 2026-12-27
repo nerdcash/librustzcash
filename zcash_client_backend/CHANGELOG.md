@@ -10,64 +10,6 @@ workspace.
 
 ## [Unreleased]
 
-### Added
-- `ll::StagedSpend` and `LowLevelWalletWrite::persist_staged_spends`, the
-  batch write of shielded spends that must still be findable after the scan
-  batch commits.
-- `scanning::trial_decrypt_compact_block` and
-  `scanning::trial_decrypt_compact_block_with_options`, the trial-decryption
-  phase of a compact-block scan.
-- `scanning::{SpamFilter, ScanOptions, scan_block_with_options}` and
-  `data_api::chain::scan_cached_blocks_with_options`. The sandblast filter is
-  off by default and, when enabled, skips trial decryption only for mainnet
-  transactions above its output threshold inside heights 1,710,000..=2,050,000.
-  Note commitments and nullifier matching still run. A payment inside a filtered
-  transaction is missed.
-- `scanning::full::decrypt_block_with_options`.
-- `sync::decryptor::Builder::spam_filter` (behind `sync-decryptor`).
-- `CompactChainState` and `ScanContinuity`. `scan_cached_blocks` accepts either
-  a `ChainState` or the prior block's height, hash, and end-of-block note
-  commitment tree sizes.
-- `AccountBirthday::from_viewing_parts`, a view-only birthday of height plus
-  hash, including a height below Sapling activation.
-- `CommitmentTreeMaintenance` and `WalletRead::maintains_note_commitment_trees`.
-  View-only scanning applies when every account is `AccountPurpose::ViewOnly`,
-  or when the wallet selects `CommitmentTreeMaintenance::ViewOnly`.
-- `WalletWrite::put_blocks_without_commitment_trees`, which stores received
-  notes, spends, and block metadata without updating a note commitment tree.
-- `WalletWrite::rewind_view_only`, which drops wallet rows above a block
-  identified by height and hash and requeues that range as `Historic`.
-- `Balance::viewed_value`, the observed total of notes a view-only wallet
-  decrypted and has not seen spent. Spending wallets leave it at zero.
-- `WalletWrite::import_account_uivk`, for importing an account from a
-  [`UnifiedIncomingViewingKey`].
-- `ScanningKeys::from_account_uivks` and `ScanningKeys::extend`, so wallets can
-  trial-decrypt with incoming-viewing-key-only accounts.
-- `decrypt_transaction` now accepts a map of
-  [`UnifiedIncomingViewingKey`]s in addition to UFVKs, enabling external-scope
-  decryption for IVK-only accounts.
-- `scan_cached_blocks` now includes IVK-only accounts when constructing scanning
-  keys.
-
-### Changed
-- Spend-map insertion during a scan batch uses the fully-scanned height that the
-  batch produces once it is merged with adjacent scanned ranges. A historic batch
-  that closes the gap up to an already-scanned suffix keeps only the retention
-  window of that suffix, instead of inserting every nullifier in the batch and
-  deleting it again. A batch that still leaves a gap below itself tracks every
-  spend, so a note discovered later in that gap is still matched. The survivor
-  set is built off the SQLite writer and written once, in the same transaction
-  as the blocks.
-- `scan_cached_blocks` takes its prior block as `ScanContinuity`. Callers that
-  pass `&ChainState` keep the previous spending-wallet behavior. A view-only
-  wallet persists the batch without frontiers and without subtree roots.
-- `put_blocks` builds note-commitment subtrees in chunks of 32768 leaves instead
-  of 1024. `insert_tree` rewrites the frontier shard and prunes checkpoints once
-  per chunk, so the smaller chunk repeated that work many times inside one
-  shard. The persisted tree rows match inserting each leaf on its own.
-- `decrypt_transaction` takes an additional `uivks` argument. Callers that only
-  have UFVKs should pass an empty map.
-
 ## [0.26.0] - 2026-12-16
 
 ### Added
